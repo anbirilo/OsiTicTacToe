@@ -273,8 +273,11 @@ ctest --test-dir build --output-on-failure
 ## Установка и распространение
 
 ```bash
-cmake --install build --prefix install
+cmake --install build --prefix "$PWD/install"
 ```
+
+На Windows указывайте абсолютный путь к папке установки: с относительным путём
+`windeployqt` не сможет создать `qt.conf`.
 
 На Windows установочный скрипт автоматически вызывает `windeployqt` и кладёт рядом
 Qt DLL и плагины платформы, поэтому папку `install` можно передать на другой
