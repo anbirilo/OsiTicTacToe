@@ -104,6 +104,7 @@ sequenceDiagram
   "winner": null,
   "winningLine": [],
   "lastMove": 4,
+  "moveCount": 2,
   "round": 1,
   "scores": { "X": 0, "O": 0 },
   "players": [
@@ -122,6 +123,7 @@ sequenceDiagram
 | `winner` | `null` — ничья или раунд не закончен, либо `"X"` / `"O"` |
 | `winningLine` | массив из 0 или 3 индексов выигрышной линии |
 | `lastMove` | индекс последнего хода или `-1` |
+| `moveCount` | сколько ходов сделано в текущем раунде |
 | `round` | номер раунда, начиная с 1 |
 | `scores` | счёт по раундам для X и O |
 | `players` | карточки игроков; `connected=false` у ещё не подключившегося соперника |
@@ -152,14 +154,21 @@ sequenceDiagram
 
 | Код | Причина |
 |---|---|
-| `bad_json` | кадр не является JSON-объектом |
+| `protocol_error` | кадр не является JSON-объектом, битый JSON или превышен лимит 64 КиБ (соединение закрывается) |
+| `hello_required` | сообщение отправлено до `hello` |
+| `already_welcomed` | повторный `hello` |
 | `unknown_type` | неизвестный `type` |
 | `name_required` | пустое имя в `hello` |
-| `not_ready` | сообщение до `hello` / без комнаты |
-| `room_not_found` | такого кода комнаты нет |
-| `room_full` | комната уже занята |
-| `bad_move` | ход не по правилам (очередь, занятая клетка, нет раунда) |
-| `empty_message` | пустой текст чата |
+| `already_in_room` | `create`/`quick`/`join`, когда игрок уже в комнате |
+| `code_required` | пустой код в `join` |
+| `room_not_found` | комнаты с таким кодом нет |
+| `room_full` | в комнате уже два игрока |
+| `not_in_room` | `move`/`chat`/`rematch` без комнаты |
+| `not_a_player` | отправитель не является игроком комнаты |
+| `invalid_move` | ход не по правилам: не своя очередь, занятая клетка, раунд не активен |
+| `invalid_state` | `rematch` до завершения раунда |
+
+Пустой текст чата сервер молча игнорирует.
 
 ### Служебные
 
