@@ -1,5 +1,7 @@
 # Крестики-нолики онлайн — OsiTicTacToe
 
+[![build-and-test](https://github.com/anbirilo/OsiTicTacToe/actions/workflows/build.yml/badge.svg)](https://github.com/anbirilo/OsiTicTacToe/actions/workflows/build.yml)
+
 Командный проект: сетевая игра «Крестики-нолики» для двух игроков на **Qt 6 / C++17**.
 Один игрок создаёт комнату, второй подключается по коду — с другого компьютера,
 из другой сети или через интернет.

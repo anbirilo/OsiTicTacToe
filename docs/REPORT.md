@@ -158,6 +158,8 @@ Total Test time (real) = 1.86 sec
 - CMake и CI для Windows/Linux/macOS.
 - Инструкции сборки для всех трёх ОС в README.
 - Раскладка и шрифты подобраны с fallback-семействами, интерфейс на русском.
+- CI подтверждает сборку и прохождение тестов на Ubuntu 24.04 (Qt 6.4),
+  Windows Server 2022 (MSVC 2022, Qt 6.8.3) и macOS (Qt 6.10.2).
 
 ## 5. Как играть
 
